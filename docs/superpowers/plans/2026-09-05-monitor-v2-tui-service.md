@@ -633,7 +633,7 @@ git commit -m "feat: monitor.prw usa portaWebapp (checagem HTTP do appserver)"
 
 **Interfaces:**
 - Consumes: `MonLoadConfig`, `MonGetUnidades`, `MonLoadState`, `MonGetStatusAnterior`, `MonGetLatenciaAnterior` (todas já existentes em `monitor_lib.prw`).
-- Produces: `User Function MonTuiLinhaStatus(cChave, cStatus, nLatenciaMs) -> cTexto` — uma linha de texto formatada (nome + status + latência, alinhados); `User Function MonTuiMontarTabela(oConfig, oState) -> cTexto` — monta o corpo da tabela inteira (uma `MonTuiLinhaStatus` por unidade em `MonGetUnidades(oConfig)`, mais uma linha pro de cada uma se `portaDbaccess` existir no config, mais uma linha pro license server se `licenseServer` existir).
+- Produces: `User Function MonTuiLinhaStatus(cChave, cStatus, nLatenciaMs) -> cTexto` — uma linha de texto formatada (nome + status + latência, alinhados); `User Function MonTuiMontarTabela(oConfig, oState) -> cTexto` — monta o corpo da tabela inteira (uma `MonTuiLinhaStatus` por unidade em `MonGetUnidades(oConfig)`, mais uma linha pro serviço de banco de cada uma se `portaDbaccess` existir no config, mais uma linha pro license server se `licenseServer` existir).
 
 - [ ] **Step 1: Escrever o teste**
 

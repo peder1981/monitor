@@ -99,7 +99,7 @@ User Function MonitorLibTest()
     FErase(cConfigPath5)
 
     // teste35-36: MonPingServico -- checagem TCP direta (host/porta prontos,
-    // sem lookup em .ini), usada por e license server.
+    // sem lookup em .ini), usada pelo serviço de banco e pelo license server.
     Local oResServ
 
     oResServ := MonPingServico("TESTE_SERVICO", "127.0.0.1", 19191, 1000)
@@ -131,7 +131,7 @@ User Function MonitorLibTest()
     // infra que o bloqueio e de rede, nao do monitor.
     ConOut("teste38b_log_tem_detalhe_http=" + IIF("http=" $ cLogTxt6, "SIM", "NAO"))
 
-    // unidade "irma" (mesmo host up) nao deve mexer no estado da TCPSP
+    // unidade "irma" (mesmo host, serviço de banco up) nao deve mexer no estado da TCPSP
     MonProcessarDbaccess("TCPRJ", "127.0.0.1", 19191, 500, oState6, cLog6, "TOKEN_FAKE", "0")
     ConOut("teste39_dbaccess_unidades_independentes=" + MonGetStatusAnterior(oState6, "TCPRJ_DBACCESS") + "/" + MonGetStatusAnterior(oState6, "TCPSP_DBACCESS"))
 

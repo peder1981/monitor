@@ -1,4 +1,4 @@
-// Checagem e parsing Broker (endpoint /totvs_broker_query) --
+// Checagem e parsing do Broker (endpoint /totvs_broker_query) --
 // substitui a checagem HTTP generica antiga (MonCheckWebapp, removida de
 // monitor_lib.prw). Sem nativa de regex disponivel no AdvPP -- extracao
 // via At()/SubStr()/StrTokArr() sobre ancoras de texto fixas do HTML
@@ -16,7 +16,7 @@
 // ponytail: so ha 2 layouts de tabela conhecidos e validados contra
 // fixture real (broker "para HTTP" e "para SmartClient", ver
 // tests/fixtures/) -- mapeamento de coluna por indice fixo por layout em
-// MonExtrairLinhaServer, nao parsing generico de cabecalho. Se a
+// MonExtrairLinhaServer, nao parsing generico de cabecalho. Se o fabricante
 // lancar um terceiro layout, adicionar um novo ramo ali contra uma
 // fixture real, nao tentar generalizar sem uma.
 

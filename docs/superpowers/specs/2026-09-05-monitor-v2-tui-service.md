@@ -4,12 +4,12 @@
 
 A v1 (já em produção, commits até `d97d099`) monitora appserver via TCP
 puro na porta do broker SmartClient (lida de um `.ini` de conexão),
-mais e license server, com alerta no Telegram só na borda
+mais o serviço de banco e o license server, com alerta no Telegram só na borda
 (mudança de estado). Roda como um único loop (`monitor.prw`), sem
 interface, disparado via Task Scheduler.
 
 Isso muda porque o ambiente está migrando: a grande maioria das
-unidades passa a rodar acessado só via navegador,
+unidades passa a rodar o ERP acessado só via navegador,
 numa porta HTTP fixa (8090/webapp) — o broker TCP do SmartClient deixa
 de ser o jeito certo de checar se o appserver está de pé. Ao mesmo
 tempo, surgiram três requisitos novos: medir não só se está no ar mas
@@ -91,7 +91,7 @@ risco, roda console sempre, com ou sem TTY.
   status HTTP < 500 conta como "up") **e o tempo de resposta em ms**.
   Substitui por completo a checagem TCP antiga (porta do broker
   SmartClient, tipicamente 4000) — não fica como opção paralela.
-- ****: sem mudança — TCP puro, mesmo host do appserver
+- **Serviço de banco**: sem mudança — TCP puro, mesmo host do appserver
   (lido do mesmo jeito), porta de `portaDbaccess` no config.
 - **License Server**: sem mudança — TCP puro, centralizado
   (`licenseServer.host`/`licenseServer.port`), uma checagem por ciclo.

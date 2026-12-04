@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Trocar a checagem de unidade do monitor (hoje `.ini` do SmartClient + `GET /webapp/`) por uma lista 100% parametrizável em `config.json` (host+porta direto) checando `/totvs_broker_query`, interpretando o HTML de resposta Broker (sessões/conexões/tabela de servers, incluindo quarentena), consolidando tudo num dashboard web servido pelo próprio `MonitorService`, e publicando um `config.example.json` pré-preenchido com o ambiente Ortobom.
+**Goal:** Trocar a checagem de unidade do monitor (hoje `.ini` do SmartClient + `GET /webapp/`) por uma lista 100% parametrizável em `config.json` (host+porta direto) checando `/totvs_broker_query`, interpretando o HTML de resposta do Broker (sessões/conexões/tabela de servers, incluindo quarentena), consolidando tudo num dashboard web servido pelo próprio `MonitorService`, e publicando um `config.example.json` pré-preenchido com o ambiente Ortobom.
 
 **Architecture:** Dois arquivos `.prw` novos — `src/monitor_broker.prw` (parser de HTML sem regex, via `At()`/`SubStr()`/`StrTokArr()` sobre âncoras ASCII, e a checagem/alerta do broker) e `src/monitor_dashboard.prw` (geração de HTML, persistência de `dashboard.json` a cada ciclo, e o servidor HTTP via `WSRestServer`, subido em job assíncrono via `StartJob` pra não bloquear o loop de checagem). `src/monitor_lib.prw` perde `MonCheckWebapp`/`MonProcessarUnidade` (mudam de lugar e de forma) e ganha `Return oRes` em `MonProcessarDbaccess`/`MonProcessarLicenseServer` (o dashboard precisa do resultado de cada ciclo). `src/monitor.prw` perde a dependência do `.ini` e passa a ler `unidades` como lista de objetos `{nome,host,porta}`.
 
@@ -375,7 +375,7 @@ Expected: erro de compilação — `MonModoBroker`/`MonSoNumero`/`MonParseBroker
 - [ ] **Step 4: Implementar `src/monitor_broker.prw`**
 
 ```xbase
-// Checagem e parsing Broker (endpoint /totvs_broker_query) --
+// Checagem e parsing do Broker (endpoint /totvs_broker_query) --
 // substitui a checagem HTTP generica antiga (MonCheckWebapp, removida de
 // monitor_lib.prw). Sem nativa de regex disponivel no AdvPP -- extracao
 // via At()/SubStr()/StrTokArr() sobre ancoras de texto fixas do HTML
@@ -393,7 +393,7 @@ Expected: erro de compilação — `MonModoBroker`/`MonSoNumero`/`MonParseBroker
 // ponytail: so ha 2 layouts de tabela conhecidos e validados contra
 // fixture real (broker "para HTTP" e "para SmartClient", ver
 // tests/fixtures/) -- mapeamento de coluna por indice fixo por layout em
-// MonExtrairLinhaServer, nao parsing generico de cabecalho. Se a
+// MonExtrairLinhaServer, nao parsing generico de cabecalho. Se o fabricante
 // lancar um terceiro layout, adicionar um novo ramo ali contra uma
 // fixture real, nao tentar generalizar sem uma.
 
@@ -1612,7 +1612,7 @@ Troque:
 Vigia o appserver web de cada unidade listada num `.ini` de
 conexão existente — checagem HTTP (`GET` simples numa porta fixa) com
 medição de latência — e avisa no Telegram quando uma unidade cai ou
-volta. Opcionalmente também vigia de cada unidade (mesmo
+volta. Opcionalmente também vigia o serviço de banco de cada unidade (mesmo
 host do appserver, porta configurável, checagem TCP) e um license
 server centralizado (único para todo o ambiente, checagem TCP) — ver
 `portaDbaccess`/`licenseServer` em "Configurar" abaixo.
@@ -1621,14 +1621,14 @@ server centralizado (único para todo o ambiente, checagem TCP) — ver
 por:
 
 ```markdown
-Vigia Broker de cada unidade listada em `config.json`
+Vigia o Broker de cada unidade listada em `config.json`
 (nome, host e porta — 100% parametrizável, sem depender de nenhum `.ini`
 de conexão) — checagem HTTP no endpoint `/totvs_broker_query`, com
 medição de latência, e interpreta o HTML de resposta do broker
 (sessões/conexões ativas, e a tabela de servers, incluindo servers
 individuais que caem em quarentena) — avisa no Telegram quando a
 unidade inteira cai/volta e quando um server individual entra/sai de
-quarentena. Opcionalmente também vigia de cada unidade
+quarentena. Opcionalmente também vigia o serviço de banco de cada unidade
 (mesmo host do appserver, porta configurável, checagem TCP) e um
 license server centralizado (único para todo o ambiente, checagem TCP)
 — ver `portaDbaccess`/`licenseServer` em "Configurar" abaixo. Um
@@ -1665,13 +1665,13 @@ e preencha:
   as checagens e os alertas do Telegram não dependem disso.
 - `portaDbaccess` (opcional): porta igual pra todas as
   unidades — o host usado é o mesmo host da unidade. Se essa chave não
-  existir no `config.json` não é checado.
+  existir no `config.json`, o serviço de banco não é checado.
 - `licenseServer` (opcional): objeto `{"host": "...", "port": ...}` do
   license server, único pra todo o ambiente (não é por unidade). Se essa
   chave não existir, o license server não é checado.
 
 Cada unidade é checada em `http://<host>:<porta>/totvs_broker_query` —
-o mesmo endpoint que a página HTML de status Broker usa. A
+o mesmo endpoint que a página HTML de status do Broker usa. A
 unidade conta como `UP` quando o HTTP responde com status abaixo de 500
 **e** o corpo é reconhecivelmente uma página do broker (protege contra
 "o host respondeu alguma coisa, mas não é o broker" virar um falso UP).
@@ -1725,7 +1725,7 @@ por:
 `tests/monitor_lib_test.prw` cobre `src/monitor_lib.prw` (checagem TCP
 /license server, estado, config, log, montagem de mensagem).
 `tests/monitor_broker_test.prw` cobre `src/monitor_broker.prw` (parser
-do HTML Broker contra duas fixtures reais em `tests/fixtures/`
+do HTML do Broker contra duas fixtures reais em `tests/fixtures/`
 — uma saudável, outra com 9 de 14 servers em quarentena —, a checagem
 via `/totvs_broker_query`, e o alerta granular por server).
 `tests/monitor_dashboard_test.prw` cobre `src/monitor_dashboard.prw`

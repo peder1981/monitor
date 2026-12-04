@@ -15,7 +15,7 @@
 - Nenhuma dependência nova além do que o AdvPP já embute nativamente (sem libs externas, sem outro compilador).
 - Lista de unidades a vigiar fica em `config.json`, editável à mão — nunca hardcoded no `.prw` e nunca via regex tentando adivinhar UF.
 - Alerta no Telegram só na borda (mudança de estado), nunca a cada ciclo — ver spec, seção "Alertas: só na borda".
-- Escopo desta v1: só o broker TCP (`appserver`) de cada unidade. e License Server ficam fora (ver spec, "Fora de escopo").
+- Escopo desta v1: só o broker TCP (`appserver`) de cada unidade. O serviço de banco e o License Server ficam fora (ver spec, "Fora de escopo").
 - Todo arquivo `.prw` de teste roda com `advplc run <arquivo>.prw` (a partir de `~/Projetos/AdvPP`, usando `--include` para achar os arquivos do projeto monitor) e a verificação é lida via `ConOut` (mesma convenção dos testes existentes em `AdvPP/tests/*.prw`) — sem framework de asserção, sem mock de rede real.
 
 ---

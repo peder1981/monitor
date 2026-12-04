@@ -18,7 +18,7 @@ como executável standalone (`.exe`), sem depender de nenhum AppServer —
 Scheduler do Windows.
 
 Cobertura desta primeira versão: **appserver (broker TCP) de cada
-unidade**, via TCP connect na porta do `.ini`. e license
+unidade**, via TCP connect na porta do `.ini`. O serviço de banco e o license
 server ficam fora do escopo agora porque não há, hoje, uma porta/URL
 deles disponível neste mesmo `.ini` — ver seção "Fora de escopo".
 
@@ -123,7 +123,7 @@ estado); não testa o envio real ao Telegram (I/O externo).
 
 ## Fora de escopo (v1)
 
-- **e License Server**: não há porta/endpoint deles neste
+- **Serviço de banco e License Server**: não há porta/endpoint deles neste
   `.ini`. Se quiser cobrir depois, é a mesma receita (`PING` numa outra
   porta) — só falta você passar host:porta de cada um.
 - Console REST para detalhe além de "porta responde"

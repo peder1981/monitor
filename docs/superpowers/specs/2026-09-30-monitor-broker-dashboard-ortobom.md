@@ -41,7 +41,7 @@ já implementado — esta spec não mexe nisso).
   então adicionar Homologação depois é só editar o JSON, sem mudança
   de código.
 - license server: lógica de checagem **sem mudança** —
-  só passam a aparecer também no dashboard consolidado, e
+  só passam a aparecer também no dashboard consolidado, e o serviço de banco
   passa a pegar o host direto do objeto da unidade (não mais do
   `.ini`, que deixa de existir).
 - GUI desktop nativa (Fyne) e mudanças no `MonitorTUI`/painel de
@@ -205,7 +205,7 @@ status muda, evita spam a cada ciclo). `STATUS` é binário (`OK` ou
   puro via `Return {"__RAW_HTTP__", "text/html", cHtml}`.
 - `dashboard.json`: snapshot do último ciclo — timestamp, e por
   unidade: nome, host:porta, up/down, latência, sessões ativas,
-  conexões ativas, lista de servers com status; mais (se
+  conexões ativas, lista de servers com status; mais o serviço de banco (se
   configurado) e license server (se configurado). Sobrescrito
   inteiro a cada ciclo (mesmo padrão de `MonSaveState`).
 - Página HTML: uma tabela por unidade — sem framework JS, sem CSS

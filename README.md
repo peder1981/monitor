@@ -1,13 +1,13 @@
 # Monitor de Unidades
 
-Vigia Broker de cada unidade listada em `config.json`
+Vigia o Broker de cada unidade listada em `config.json`
 (nome, host e porta — 100% parametrizável, sem depender de nenhum `.ini`
 de conexão) — checagem HTTP no endpoint `/totvs_broker_query`, com
 medição de latência, e interpreta o HTML de resposta do broker
 (sessões/conexões ativas, e a tabela de servers, incluindo servers
 individuais que caem em quarentena) — avisa no Telegram quando a
 unidade inteira cai/volta e quando um server individual entra/sai de
-quarentena. Opcionalmente também vigia de cada unidade
+quarentena. Opcionalmente também vigia o serviço de banco de cada unidade
 (mesmo host do appserver, porta configurável, checagem TCP) e um
 license server centralizado (único para todo o ambiente, checagem TCP)
 — ver `portaDbaccess`/`licenseServer` em "Configurar" abaixo. Um
@@ -96,13 +96,13 @@ e preencha:
   mas não salva nada.
 - `portaDbaccess` (opcional): porta igual pra todas as
   unidades — o host usado é o mesmo host da unidade. Se essa chave não
-  existir no `config.json`não é checado.
+  existir no `config.json`, o serviço de banco não é checado.
 - `licenseServer` (opcional): objeto `{"host": "...", "port": ...}` do
   license server, único pra todo o ambiente (não é por unidade). Se essa
   chave não existir, o license server não é checado.
 
 Cada unidade é checada em `http://<host>:<porta>/totvs_broker_query` —
-o mesmo endpoint que a página de status Broker usa. **O broker
+o mesmo endpoint que a página de status do Broker usa. **O broker
 devolve formatos diferentes dependendo de quem pergunta**: um navegador
 recebe uma página HTML; o `FWHttpGet` do monitor (que não manda os
 headers que um navegador manda) recebe **JSON** — confirmado em campo
@@ -165,9 +165,9 @@ tabela da própria unidade:
 
 ![Dashboard web - servers ORTOFB com quarentena](docs/screenshots/dashboard-web-servers-ortofb.png)
 
-**Checagem ** de cada unidade:
+**Checagem do serviço de banco** de cada unidade:
 
-![Dashboard web - ](docs/screenshots/dashboard-web-dbaccess.png)
+![Dashboard web - serviço de banco](docs/screenshots/dashboard-web-dbaccess.png)
 
 ### Editar unidades pelo dashboard
 
@@ -215,7 +215,7 @@ nos últimos 30 dias de coleta.
 `tests/monitor_lib_test.prw` cobre `src/monitor_lib.prw` (checagem TCP
 /license server, estado, config, log, montagem de mensagem).
 `tests/monitor_broker_test.prw` cobre `src/monitor_broker.prw` (parser
-do HTML e do JSON Broker contra três fixtures reais em
+do HTML e do JSON do Broker contra três fixtures reais em
 `tests/fixtures/` — HTML saudável, HTML com 9 de 14 servers em
 quarentena, e JSON real de produção —, a checagem via
 `/totvs_broker_query`, o alerta granular por server nos três estados
