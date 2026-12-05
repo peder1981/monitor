@@ -94,6 +94,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: monitor-${{ matrix.plataforma }}
+          retention-days: 1
           path: monitor/${{ matrix.pacote }}
 
   installer-windows:
@@ -126,6 +127,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: monitor-installer-windows
+          retention-days: 1
           path: installer/Monitor-Setup-*.exe
 
   release:
