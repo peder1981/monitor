@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 env:
-  # O go.mod do AdvPP exige go >= 1.27.0 a partir da v4.2.0 (era 1.24.0 em
+  # O go.mod do X-Polio exige go >= 1.27.0 a partir da v4.2.0 (era 1.24.0 em
   # v3.0.4) -- acompanhar ADVPP_VERSION se o build voltar a falhar com
   # "requires go >= X.Y.Z".
   GO_VERSION: "1.27.1"
@@ -42,15 +42,15 @@ jobs:
         with:
           path: monitor
 
-      - name: Le a versao do AdvPP
+      - name: Le a versao do X-Polio
         id: advpp
         shell: bash
         run: echo "versao=v$(tr -d ' \n\r' < monitor/ADVPP_VERSION)" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout AdvPP (compilador)
+      - name: Checkout X-Polio (compilador)
         uses: actions/checkout@v4
         with:
-          repository: peder1981/AdvPP
+          repository: peder1981/X-Polio
           ref: ${{ steps.advpp.outputs.versao }}
           path: AdvPP
 
