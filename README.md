@@ -302,4 +302,4 @@ não precisa do listener.
 
 ## Licença
 
-[Apache License 2.0](LICENSE).
+[GNU Affero General Public License v3.0 (AGPLv3)](LICENSE).
