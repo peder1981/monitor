@@ -305,7 +305,7 @@ User Function MonParseBrokerJson(cBody)
     oRes["VERSAO"]           := ""
     oRes["SERVERS"]          := {}
 
-    If !oJson:FromJson(cBody)
+    If ValType(oJson:FromJson(cBody)) == "C"
         Return oRes
     EndIf
     If !oJson:HasProperty("servers")
