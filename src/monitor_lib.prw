@@ -61,7 +61,7 @@ User Function MonLoadState(cStatePath)
     Local cTxt   := MemoRead(cStatePath)
 
     If cTxt != ""
-        If !oState:FromJson(cTxt)
+        If ValType(oState:FromJson(cTxt)) == "C"
             ConOut("AVISO: state.json corrompido, ignorando e comecando do zero")
             oState := JsonObject():New()
         EndIf
@@ -109,7 +109,7 @@ User Function MonLoadConfig(cConfigPath)
     If cTxt == ""
         Return Nil
     EndIf
-    If !oConfig:FromJson(cTxt)
+    If ValType(oConfig:FromJson(cTxt)) == "C"
         Return Nil
     EndIf
 Return oConfig

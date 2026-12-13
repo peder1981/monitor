@@ -212,7 +212,7 @@ User Function MonGerarDashboardHtml(oDash)
         cHtml += "</table></div>"
     EndIf
 
-    If ValType(oLicense) == "O"
+    If ValType(oLicense) $ "JO"
         cHtml += "<div class='card'><h2>License Server</h2><table><tr><th>Host:Porta</th><th>Status</th>" + ;
             "<th>Latencia(ms)</th></tr>"
         cHtml += MonLinhaChecagem("License Server", oLicense["HOST"], oLicense["PORT"], oLicense["UP"], oLicense["LATENCIAMS"])
@@ -233,7 +233,7 @@ User Function MonRotaDashboard(oParams, cPathDashboard)
     EndIf
 
     oDash := JsonObject():New()
-    If !oDash:FromJson(cJson)
+    If ValType(oDash:FromJson(cJson)) == "C"
         Return {"__RAW_HTTP__", "text/html", ;
             "<!doctype html><html><body>dashboard.json corrompido.</body></html>", 200}
     EndIf
