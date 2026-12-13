@@ -152,5 +152,10 @@ User Function MonitorDashboardTest()
     ConOut("teste24_html_tem_license=" + IIF("License Server" $ cHtmlCompleto, "SIM", "NAO"))
     FErase(cPathCompleto)
 
+    // teste25-27: faixa de estado no topo e memoria legivel
+    ConOut("teste25_faixa_alarme_com_unidade_caida=" + IIF("estado alarme" $ cHtml .And. "ORTORJ fora do ar" $ cHtml, "SIM", "NAO"))
+    ConOut("teste26_caida_antes_das_no_ar=" + IIF(At("class='unidade'>ORTORJ", cHtml) < At("class='unidade'>ORTOSP", cHtml), "SIM", "NAO"))
+    ConOut("teste27_memoria_em_gb=" + IIF(MonGB(6290192) == "6,0 GB", "SIM", "NAO"))
+
     ConOut("MONITOR_DASHBOARD_TEST_FIM")
 Return

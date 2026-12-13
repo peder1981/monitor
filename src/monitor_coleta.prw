@@ -111,7 +111,7 @@ Return cTs + ";" + MonColetaCsvEscape(cUnidade) + ";" + MonColetaCsvEscape(oServ
 User Function MonColetarAmostra(cArquivo, aResUnidades)
     Local cTs := DTOC(Date()) + " " + Time()
     Local cConteudo := ""
-    Local lNovo := (MemoRead(cArquivo) == "")
+    Local lNovo := (MonTamArquivo(cArquivo) <= 0)
     Local nH
     Local i
     Local j
@@ -348,14 +348,13 @@ User Function MonGerarAnaliseHtml(aPicos, aMem, nDias)
         "</head><body>"
     Local i
 
-    cHtml += "<header class='topbar'><h1>Analise historica</h1>" + ;
-        "<nav><a href='/'>&larr; voltar pro dashboard</a></nav></header>"
+    cHtml += MonTopo("An&aacute;lise hist&oacute;rica", "/analise")
     cHtml += "<main>"
     cHtml += "<p class='meta'>Base: ultimos " + AllTrim(Str(nDias)) + " dia(s) de coleta.</p>"
 
-    cHtml += "<div class='card'><h2>Pico de usuarios por faixa de horario</h2>"
+    cHtml += "<div class='card'><h2>Pico de usu&aacute;rios por faixa de hor&aacute;rio</h2>"
     If Len(aPicos) == 0
-        cHtml += "<p class='empty'>Sem dados ainda -- aguarde a coleta acumular amostras.</p>"
+        cHtml += "<p class='empty'>Sem amostras ainda. A coleta grava uma amostra por ciclo e esta tabela se preenche conforme elas se acumulam.</p>"
     Else
         cHtml += "<table><tr><th>Unidade</th><th>Faixa</th><th>Pico (max)</th><th>P95</th></tr>"
         For i := 1 To Len(aPicos)
@@ -367,9 +366,9 @@ User Function MonGerarAnaliseHtml(aPicos, aMem, nDias)
     EndIf
     cHtml += "</div>"
 
-    cHtml += "<div class='card'><h2>Memoria por unidade (regressao linear)</h2>"
+    cHtml += "<div class='card'><h2>Mem&oacute;ria por unidade (regress&atilde;o linear)</h2>"
     If Len(aMem) == 0
-        cHtml += "<p class='empty'>Sem dados ainda -- aguarde a coleta acumular amostras.</p>"
+        cHtml += "<p class='empty'>Sem amostras ainda. A coleta grava uma amostra por ciclo e esta tabela se preenche conforme elas se acumulam.</p>"
     Else
         cHtml += "<table><tr><th>Unidade</th><th>Base (MB)</th><th>MB por usuario</th></tr>"
         For i := 1 To Len(aMem)

@@ -6,39 +6,60 @@
 // proposito: o dashboard roda numa rede interna (10.0.100.x) sem
 // garantia de saida pra internet.
 User Function MonCssBase()
-Return ":root{--bg:#f4f6f8;--card:#fff;--text:#1f2a37;--muted:#64748b;" + ;
-    "--border:#e2e8f0;--accent:#2563eb;--up:#16a34a;--up-bg:#dcfce7;" + ;
-    "--down:#dc2626;--down-bg:#fee2e2;--warn:#d97706;--warn-bg:#fef3c7;" + ;
-    "--off:#6b7280;--off-bg:#f1f5f9}" + ;
+Return ":root{--papel:#F2F3F0;--painel:#FFFFFF;--tinta:#1B2430;--suave:#5B6673;--regua:#D3D8DC;--link:#24527A;" + ;
+    "--up:#1E7F4F;--up-bg:#E3F1E8;--down:#C62828;--down-bg:#FBE4E4;--warn:#A86400;--warn-bg:#F8EBD3;" + ;
+    "--off:#6B7785;--off-bg:#E9ECEF;--sinal:Bahnschrift,'DIN Alternate','DIN Next','Roboto Condensed','Arial Narrow',sans-serif}" + ;
     "*{box-sizing:border-box}" + ;
-    "body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}" + ;
-    "header.topbar{background:#111827;color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}" + ;
-    "header.topbar h1{margin:0;font-size:1.25rem;font-weight:600}" + ;
-    "header.topbar nav a{color:#cbd5e1;text-decoration:none;margin-left:16px;font-size:0.9rem}" + ;
-    "header.topbar nav a:hover{color:#fff}" + ;
-    "main{padding:24px;max-width:1100px;margin:0 auto}" + ;
-    ".card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}" + ;
-    ".card h2{margin-top:0;font-size:1.05rem}" + ;
-    "table{width:100%;border-collapse:collapse;font-size:0.9rem}" + ;
-    "th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--border);white-space:nowrap}" + ;
-    "td{padding:8px 12px;border-bottom:1px solid var(--border)}" + ;
-    "tr:last-child td{border-bottom:none}" + ;
-    "tr:hover td{background:#f8fafc}" + ;
-    ".badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.78rem;font-weight:600;white-space:nowrap}" + ;
+    "body{margin:0;font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--papel);color:var(--tinta)}" + ;
+    "header.topbar{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:18px 32px 12px;border-bottom:3px solid var(--tinta)}" + ;
+    "header.topbar h1{margin:0;font:600 1.35rem/1.2 var(--sinal);letter-spacing:.01em}" + ;
+    "header.topbar nav{display:flex;flex-wrap:wrap;gap:4px 20px}" + ;
+    "header.topbar nav a{color:var(--suave);text-decoration:none;font-size:.92rem;padding:2px 0;border-bottom:2px solid transparent}" + ;
+    "header.topbar nav a:hover{color:var(--tinta)}" + ;
+    "header.topbar nav a[aria-current]{color:var(--tinta);border-bottom-color:var(--tinta)}" + ;
+    "main{padding:24px 32px 48px;max-width:1180px}" + ;
+    ".estado{margin:0 0 32px;padding:14px 18px;background:var(--painel);border-left:8px solid var(--up);font:600 1.6rem/1.2 var(--sinal)}" + ;
+    ".estado small{display:block;margin-top:4px;font:400 .9rem/1.4 system-ui,sans-serif;color:var(--suave)}" + ;
+    ".estado.alarme{background:var(--down);border-left-color:#7A1414;color:#fff;font-size:2rem}" + ;
+    ".estado.alarme small{color:#FDE2E2}" + ;
+    ".estado.espera{border-left-color:var(--off);font-size:1.15rem}" + ;
+    ".meta{color:var(--suave);font-size:.85rem;margin:0 0 24px}" + ;
+    ".card{margin:0 0 32px}" + ;
+    ".card h2{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--regua);font:600 1.05rem/1.3 var(--sinal)}" + ;
+    "table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--painel)}" + ;
+    "th{text-align:left;padding:8px 12px;color:var(--suave);font-weight:600;font-size:.82rem;border-bottom:1px solid var(--regua);white-space:nowrap}" + ;
+    "td{padding:9px 12px;border-bottom:1px solid var(--regua);vertical-align:middle}" + ;
+    "th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}" + ;
+    "td.unidade{font:600 1rem var(--sinal);letter-spacing:.02em}" + ;
+    "tr.cai td.unidade{box-shadow:inset 6px 0 0 var(--down);color:var(--down)}" + ;
+    "tr.quar td.unidade{box-shadow:inset 6px 0 0 var(--warn)}" + ;
+    "details{border-bottom:1px solid var(--regua)}" + ;
+    "summary{cursor:pointer;padding:8px 4px;color:var(--suave)}" + ;
+    "summary b{display:inline-block;min-width:5.5em;color:var(--tinta);font:600 1rem var(--sinal);letter-spacing:.02em}" + ;
+    "details[open] summary{color:var(--tinta)}" + ;
+    "details table{margin:0 0 14px}" + ;
+    "a.carga{display:inline-block;padding:2px}" + ;
+    ".servers{display:inline-flex;align-items:flex-end;gap:3px;height:26px;vertical-align:middle}" + ;
+    ".servers i{display:block;width:9px;min-height:3px;background:var(--up)}" + ;
+    ".servers i.quarentena{background:var(--warn)}" + ;
+    ".servers i.desabilitado{background:var(--off)}" + ;
+    ".servers i.down{background:var(--down)}" + ;
+    ".badge{display:inline-block;padding:1px 8px;border-radius:3px;font:600 .78rem/1.6 var(--sinal);letter-spacing:.04em;white-space:nowrap}" + ;
     ".badge-up,.badge-ok{background:var(--up-bg);color:var(--up)}" + ;
     ".badge-down{background:var(--down-bg);color:var(--down)}" + ;
     ".badge-quarentena{background:var(--warn-bg);color:var(--warn)}" + ;
     ".badge-desabilitado,.badge-off{background:var(--off-bg);color:var(--off)}" + ;
-    ".meta{color:var(--muted);font-size:0.85rem;margin-bottom:16px}" + ;
-    ".msg{padding:12px 16px;margin-bottom:20px;background:var(--warn-bg);border:1px solid #fcd34d;border-radius:8px;color:#78350f}" + ;
-    ".empty{color:var(--muted);font-style:italic}" + ;
-    "a{color:var(--accent)}" + ;
-    "code{background:#eef2f7;padding:1px 6px;border-radius:4px;font-size:0.85em}" + ;
-    "textarea{width:100%;min-height:280px;font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:10px;border:1px solid var(--border);border-radius:8px}" + ;
-    "input[type=password]{padding:8px 10px;border:1px solid var(--border);border-radius:6px}" + ;
-    "button{padding:8px 18px;border:none;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}" + ;
-    "button:disabled{background:#94a3b8;cursor:not-allowed}" + ;
-    "@media(max-width:640px){main{padding:12px}header.topbar{padding:12px 16px}}"
+    ".msg{padding:12px 16px;margin-bottom:20px;background:var(--warn-bg);border-left:6px solid var(--warn)}" + ;
+    ".empty{color:var(--suave)}" + ;
+    "a{color:var(--link)}" + ;
+    "code{background:var(--off-bg);padding:1px 6px;font-size:.85em}" + ;
+    "textarea{width:100%;min-height:280px;font:13px/1.5 ui-monospace,Consolas,monospace;padding:10px;border:1px solid var(--regua);background:var(--painel)}" + ;
+    "input[type=password]{padding:8px 10px;border:1px solid var(--regua);font:inherit}" + ;
+    "button{padding:8px 18px;border:none;background:var(--tinta);color:#fff;font:600 .95rem var(--sinal);cursor:pointer}" + ;
+    "button:disabled{background:var(--off);cursor:not-allowed}" + ;
+    "a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--link);outline-offset:2px}" + ;
+    "section.card{overflow-x:auto}" + ;
+    "@media(max-width:760px){header.topbar,main{padding-left:14px;padding-right:14px}.estado{font-size:1.3rem}.estado.alarme{font-size:1.5rem}.col-opc{display:none}td,th{padding:8px 6px}}"
 
 // Badge de status -- usado nas 3 paginas pra UP/DOWN/OK/QUARENTENA/
 // DESABILITADO em vez de pintar a linha inteira da tabela.
@@ -88,10 +109,21 @@ Return oState[cChave + "_LATENCIA"]
 User Function MonSaveState(cStatePath, oState)
 Return MemoWrite(cStatePath, oState:ToJson())
 
+// Log com teto: passando de MON_LOG_MAX bytes, o atual vira <log>.1 (substitui o
+// anterior) e recomeca vazio -- no maximo ~2x o teto em disco, em vez de crescer
+// para sempre num servico que roda meses.
+#define MON_LOG_MAX 5242880
+
 User Function MonLog(cLogPath, cTexto)
     Local cLinha := DTOC(Date()) + " " + Time() + " - " + cTexto + Chr(13) + Chr(10)
     Local nH := FOpen(cLogPath, 1)
 
+    If nH >= 0 .And. FSeek(nH, 0, 2) >= MON_LOG_MAX
+        FClose(nH)
+        FErase(cLogPath + ".1")
+        FRename(cLogPath, cLogPath + ".1")
+        nH := -1
+    EndIf
     If nH < 0
         nH := FCreate(cLogPath)
     EndIf
@@ -101,6 +133,54 @@ User Function MonLog(cLogPath, cTexto)
         FClose(nH)
     EndIf
 Return Nil
+
+// Ultimos nBytes de um arquivo (texto inteiro se for menor), sem carregar o
+// resto na memoria -- o log de meses passa de centenas de MB.
+User Function MonFimArquivo(cPath, nBytes)
+    Local nH := FOpen(cPath, 0)
+    Local nTam
+    Local cTxt := ""
+
+    If nH < 0
+        Return ""
+    EndIf
+    nTam := FSeek(nH, 0, 2)
+    FSeek(nH, Max(0, nTam - nBytes), 0)
+    cTxt := FReadStr(nH, Min(nTam, nBytes))
+    FClose(nH)
+Return cTxt
+
+// Tamanho do arquivo em bytes (-1 se nao abrir), sem ler o conteudo.
+User Function MonTamArquivo(cPath)
+    Local nH := FOpen(cPath, 0)
+    Local nTam
+
+    If nH < 0
+        Return -1
+    EndIf
+    nTam := FSeek(nH, 0, 2)
+    FClose(nH)
+Return nTam
+
+// Cabecalho comum das tres paginas: titulo e navegacao, com a pagina atual
+// marcada (aria-current) em vez de um link "voltar".
+User Function MonTopo(cTitulo, cAtual)
+    Local aLinks := {{"/", "Unidades"}, {"/analise", "An&aacute;lise hist&oacute;rica"}, {"/config", "Configurar unidades"}}
+    Local cNav := ""
+    Local i
+
+    For i := 1 To Len(aLinks)
+        cNav += "<a href='" + aLinks[i][1] + "'"
+        If aLinks[i][1] == cAtual
+            cNav += " aria-current='page'"
+        EndIf
+        cNav += ">" + aLinks[i][2] + "</a>"
+    Next
+Return "<header class='topbar'><h1>" + cTitulo + "</h1><nav>" + cNav + "</nav></header>"
+
+// Memoria do broker (KB) em GB com uma casa: 6290192 -> "6,0 GB".
+User Function MonGB(nKb)
+Return StrTran(AllTrim(Str(nKb / 1048576, 12, 1)), ".", ",") + " GB"
 
 User Function MonLoadConfig(cConfigPath)
     Local oConfig := JsonObject():New()

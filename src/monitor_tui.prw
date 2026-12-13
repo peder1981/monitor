@@ -35,7 +35,7 @@ User Function MonitorTuiMain()
         Case nOpcao == 2
             MonTuiPararServico()
         Case nOpcao == 3
-            cLinhasLog := MemoRead(cLogPath)
+            cLinhasLog := MonFimArquivo(cLogPath, 16384)
             ConOut(cLinhasLog)
             FWGetText("Pressione Enter para voltar", "", .F.)
         Case nOpcao == 4

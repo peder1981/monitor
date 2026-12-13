@@ -140,8 +140,7 @@ User Function MonGerarConfigFormHtml(aUnidades, cMensagem, lTemSenha)
         "<style>" + MonCssBase() + "</style>" + ;
         "</head><body>"
 
-    cHtml += "<header class='topbar'><h1>Configurar unidades</h1>" + ;
-        "<nav><a href='/'>&larr; voltar pro dashboard</a></nav></header>"
+    cHtml += MonTopo("Configurar unidades", "/config")
     cHtml += "<main>"
 
     If cMensagem != ""
@@ -159,7 +158,7 @@ User Function MonGerarConfigFormHtml(aUnidades, cMensagem, lTemSenha)
     cHtml += "Senha: <input type='password' name='SENHA'> "
     cHtml += "<button type='submit'" + IIF(!lTemSenha, " disabled", "") + ">Salvar</button>"
     cHtml += "</form>"
-    cHtml += "<p class='meta'>Nota: por limitacao do servidor HTTP embutido, o formulario usa GET em vez de POST -- a senha e o conteudo da lista aparecem na URL e no historico do navegador. Nao e um mecanismo de seguranca forte, so uma barreira contra edicao acidental.</p>"
+    cHtml += "<p class='meta'>O servidor HTTP embutido s&oacute; aceita GET: a senha e a lista aparecem na URL e no hist&oacute;rico do navegador. A senha evita edi&ccedil;&atilde;o por engano; n&atilde;o protege contra quem tem acesso &agrave; rede.</p>"
     cHtml += "</div>"
     cHtml += "</main></body></html>"
 Return cHtml
