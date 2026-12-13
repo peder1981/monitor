@@ -11,7 +11,7 @@ env:
   # O go.mod do X-Polio exige go >= 1.27.0 a partir da v4.2.0 (era 1.24.0 em
   # v3.0.4) -- acompanhar ADVPP_VERSION se o build voltar a falhar com
   # "requires go >= X.Y.Z".
-  GO_VERSION: "1.27.1"
+  GO_VERSION: "1.27.5"
 
 jobs:
   # O advplc build embute Fyne no stub mesmo pra um programa console/TUI
