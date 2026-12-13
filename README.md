@@ -42,6 +42,10 @@ tentativa de notificação no momento exato da queda:
 
 ![Tela de log do painel](docs/screenshots/tui-log-view.png)
 
+O `monitor.log` tem teto de 5 MB: ao passar disso ele vira `monitor.log.1`
+(substituindo o anterior) e recomeça vazio, então nunca passa de ~10 MB em
+disco. A tela de log mostra só o trecho mais recente (os últimos 16 KB).
+
 ## Instalar
 
 **Windows**: baixe `Monitor-Setup-x.y.z.exe` da aba Releases e rode —
@@ -142,32 +146,35 @@ Com `dashboardPorta` configurada, o próprio `MonitorService` (o mesmo
 processo de fundo que faz as checagens) sobe um servidor HTTP local
 nessa porta — acesse `http://<host-onde-o-monitor-roda>:<dashboardPorta>/`
 de qualquer navegador na rede pra ver uma página consolidada com todas
-as unidades: status, latência, sessões/conexões ativas do broker, e uma
-tabela por unidade com os servers individuais (incluindo os que estão
-em quarentena). A página recarrega periodicamente sozinha e reflete
+as unidades: status, latência, sessões/conexões ativas do broker, e os
+servers individuais de cada unidade (incluindo os que estão em
+quarentena). A página recarrega periodicamente sozinha e reflete
 sempre o resultado do ciclo de checagem mais recente — não é preciso
 reiniciar nada pra ela atualizar.
 
-Capturas reais de produção (15 unidades Ortobom, ambiente real):
+As capturas abaixo usam as unidades e os endereços do `config.example.json`,
+com números de exemplo.
 
-**Painel de unidades** — status, latência e sessões/conexões ativas de
-cada uma, com link direto pra página do broker:
+**Estado geral** — a faixa do topo diz se está tudo no ar. A tabela traz
+status, latência, sessões e conexões de cada unidade, um mini-gráfico de
+usuários por server e o link direto para a página do broker:
 
 ![Dashboard web - unidades](docs/screenshots/dashboard-web-unidades.png)
 
-**Servers do broker por unidade** — usuários, memória e CPU de cada
-instância balanceada:
+**Unidade fora do ar** — a faixa fica vermelha com o nome da unidade, e
+ela sobe para o topo da tabela:
 
-![Dashboard web - servers ORTOSP](docs/screenshots/dashboard-web-servers-ortosp.png)
+![Dashboard web - unidade fora do ar](docs/screenshots/dashboard-web-alarme.png)
 
-Server em quarentena (ORTOFB, porta 1240) aparecendo com destaque na
-tabela da própria unidade:
+**Servers do broker** — usuários, memória e CPU de cada instância
+balanceada. A unidade com server fora de operação (aqui, em quarentena) já
+aparece aberta; as demais abrem com um clique:
 
-![Dashboard web - servers ORTOFB com quarentena](docs/screenshots/dashboard-web-servers-ortofb.png)
+![Dashboard web - servers do broker](docs/screenshots/dashboard-web-servers.png)
 
-**Checagem do serviço de banco** de cada unidade:
+**Checagem do dbaccess e do License Server** de cada unidade:
 
-![Dashboard web - serviço de banco](docs/screenshots/dashboard-web-dbaccess.png)
+![Dashboard web - dbaccess e License Server](docs/screenshots/dashboard-web-dbaccess.png)
 
 ### Editar unidades pelo dashboard
 
