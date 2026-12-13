@@ -239,5 +239,24 @@ User Function MonitorLibTest()
 
     ConOut("teste54_config_nil_invalido=" + IIF(MonConfigValido(Nil), "NAO", "SIM"))
 
+    // teste55-60: log com teto (rotacao) e leitura do fim sem carregar tudo
+    Local cLogT := "test_rotacao.log"
+    Local nHT
+    FErase(cLogT)
+    FErase(cLogT + ".1")
+    nHT := FCreate(cLogT)
+    FWrite(nHT, Replicate("x", 5242880))
+    FClose(nHT)
+    MonLog(cLogT, "linha depois do teto")
+    ConOut("teste55_rotacionou=" + IIF(File(cLogT + ".1") .And. MonTamArquivo(cLogT + ".1") == 5242880, "SIM", "NAO"))
+    ConOut("teste56_log_novo_pequeno=" + IIF(MonTamArquivo(cLogT) > 0 .And. MonTamArquivo(cLogT) < 200, "SIM", "NAO"))
+    ConOut("teste57_log_novo_tem_linha=" + IIF("linha depois do teto" $ MemoRead(cLogT), "SIM", "NAO"))
+    MonLog(cLogT, "segunda linha")
+    ConOut("teste58_sem_rotacao_abaixo_do_teto=" + IIF(MonTamArquivo(cLogT + ".1") == 5242880 .And. "segunda linha" $ MemoRead(cLogT), "SIM", "NAO"))
+    ConOut("teste59_fim_arquivo=" + IIF(MonFimArquivo(cLogT + ".1", 10) == Replicate("x", 10) .And. "segunda linha" $ MonFimArquivo(cLogT, 16384), "SIM", "NAO"))
+    ConOut("teste60_ausente=" + IIF(MonTamArquivo("nao_existe.log") == -1 .And. MonFimArquivo("nao_existe.log", 10) == "", "SIM", "NAO"))
+    FErase(cLogT)
+    FErase(cLogT + ".1")
+
     ConOut("MONITOR_LIB_TEST_FIM")
 Return

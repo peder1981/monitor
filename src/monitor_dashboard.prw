@@ -133,9 +133,102 @@ User Function MonLinhaChecagem(cNome, cHost, nPort, lUp, nLatenciaMs)
     cHtml += "<td>" + cNome + "</td>"
     cHtml += "<td>" + cHost + ":" + AllTrim(Str(nPort)) + "</td>"
     cHtml += "<td>" + MonBadge(IIF(lUp, "UP", "DOWN")) + "</td>"
-    cHtml += "<td>" + AllTrim(Str(Round(nLatenciaMs, 0))) + "</td>"
+    cHtml += "<td class='num'>" + AllTrim(Str(Round(nLatenciaMs, 0))) + "</td>"
     cHtml += "</tr>"
 Return cHtml
+
+// Mini-grafico dos servers do broker: uma barra por server, altura
+// proporcional aos usuarios, cor pelo status -- da pra ver de longe um
+// server em quarentena ou um desequilibrio de carga.
+User Function MonBarrasServers(aServers)
+    Local nMax := 1
+    Local cHtml := "<span class='servers' aria-hidden='true'>"
+    Local i
+
+    For i := 1 To Len(aServers)
+        nMax := Max(nMax, aServers[i]["USUARIOS"])
+    Next
+    For i := 1 To Len(aServers)
+        cHtml += "<i class='" + Lower(aServers[i]["STATUS"]) + "' style='height:" + ;
+            AllTrim(Str(Max(3, Round(26 * aServers[i]["USUARIOS"] / nMax, 0)))) + "px' title='" + ;
+            aServers[i]["HOSTPORTA"] + ": " + AllTrim(Str(aServers[i]["USUARIOS"])) + " usuarios'></i>"
+    Next
+Return cHtml + "</span>"
+
+// Servers do broker que nao estao em operacao (quarentena, desabilitado...).
+User Function MonServersFora(aServers)
+    Local nFora := 0
+    Local i
+
+    For i := 1 To Len(aServers)
+        If aServers[i]["STATUS"] != "OK"
+            nFora++
+        EndIf
+    Next
+Return nFora
+
+// Linha da unidade na tabela principal. O mini-grafico leva aos detalhes
+// dos servers, na secao abaixo da tabela.
+User Function MonLinhaUnidade(oU)
+    Local aSrv := oU["SERVERS"]
+    Local cClasse := ""
+    Local cHtml
+
+    If !oU["UP"]
+        cClasse := " class='cai'"
+    ElseIf MonServersFora(aSrv) > 0
+        cClasse := " class='quar'"
+    EndIf
+
+    cHtml := "<tr" + cClasse + "><td class='unidade'>" + oU["UNIDADE"] + "</td>"
+    cHtml += "<td>" + MonBadge(IIF(oU["UP"], "UP", "DOWN")) + "</td>"
+    cHtml += "<td class='col-opc'><a href='" + MonUrlPaginaBroker(oU) + "' target='_blank'>" + oU["HOST"] + ":" + AllTrim(Str(oU["PORT"])) + "</a></td>"
+    // Fora do ar nao ha latencia nem sessoes medidas: traco, nao zero.
+    If oU["UP"]
+        cHtml += "<td class='num'>" + AllTrim(Str(Round(oU["LATENCIAMS"], 0))) + "</td>"
+        cHtml += "<td class='num'>" + AllTrim(Str(oU["SESSOESATIVAS"])) + "</td>"
+        cHtml += "<td class='num col-opc'>" + AllTrim(Str(oU["CONEXOESATIVAS"])) + "</td><td>"
+    Else
+        cHtml += "<td class='num'>&ndash;</td><td class='num'>&ndash;</td><td class='num col-opc'>&ndash;</td><td>"
+    EndIf
+    If Len(aSrv) > 0
+        cHtml += "<a class='carga' href='#srv-" + oU["UNIDADE"] + "' title='Ver os servers de " + oU["UNIDADE"] + "'>" + MonBarrasServers(aSrv) + "</a>"
+    EndIf
+Return cHtml + "</td></tr>"
+
+// Bloco recolhivel com os servers de uma unidade; ja vem aberto quando
+// algum server esta fora de operacao.
+User Function MonDetalheServers(oU)
+    Local aSrv := oU["SERVERS"]
+    Local nFora := MonServersFora(aSrv)
+    Local cHtml
+    Local oS
+    Local i
+
+    cHtml := "<details id='srv-" + oU["UNIDADE"] + "'" + IIF(nFora > 0, " open", "") + ">" + ;
+        "<summary><b>" + oU["UNIDADE"] + "</b> " + AllTrim(Str(Len(aSrv))) + " servers" + ;
+        IIF(nFora > 0, ", " + AllTrim(Str(nFora)) + " fora de opera&ccedil;&atilde;o", "") + "</summary>"
+    cHtml += "<table><tr><th>Server</th><th>Status</th><th class='num'>Usu&aacute;rios</th>" + ;
+        "<th class='num'>Mem&oacute;ria</th><th class='num'>CPU</th></tr>"
+    For i := 1 To Len(aSrv)
+        oS := aSrv[i]
+        cHtml += "<tr><td><a href='" + MonUrlPaginaServer(oU, oS) + "' target='_blank'>" + oS["HOSTPORTA"] + "</a></td>"
+        cHtml += "<td>" + MonBadge(oS["STATUS"]) + "</td>"
+        cHtml += "<td class='num'>" + AllTrim(Str(oS["USUARIOS"])) + "</td>"
+        cHtml += "<td class='num'>" + MonGB(oS["MEMORIAKB"]) + "</td>"
+        cHtml += "<td class='num'>" + AllTrim(Str(oS["CPU"])) + "%</td></tr>"
+    Next
+Return cHtml + "</table></details>"
+
+// Pagina com so a faixa de estado -- antes do primeiro ciclo e com
+// dashboard.json ilegivel. Recarrega sozinha.
+User Function MonPaginaEspera(cTitulo, cDetalhe)
+Return "<!doctype html><html><head><meta charset='utf-8'>" + ;
+    "<meta name='viewport' content='width=device-width,initial-scale=1'>" + ;
+    "<meta http-equiv='refresh' content='10'><title>Monitor Protheus</title>" + ;
+    "<style>" + MonCssBase() + "</style></head><body>" + ;
+    MonTopo("Monitor Protheus", "/") + ;
+    "<main><p class='estado espera'>" + cTitulo + "<small>" + cDetalhe + "</small></p></main></body></html>"
 
 User Function MonGerarDashboardHtml(oDash)
     Local nIntervalo := IIF(oDash:HasProperty("INTERVALOSEGUNDOS") .And. oDash["INTERVALOSEGUNDOS"] > 0, oDash["INTERVALOSEGUNDOS"], 30)
@@ -148,75 +241,70 @@ User Function MonGerarDashboardHtml(oDash)
     Local aUnidades := oDash["UNIDADES"]
     Local aDbaccess := oDash["DBACCESS"]
     Local oLicense  := oDash["LICENSESERVER"]
+    Local cCaidas := ""
+    Local cAtual := " Atualizado em " + oDash["ATUALIZADOEM"] + ", recarrega a cada " + AllTrim(Str(nIntervalo)) + " s."
     Local nUp := 0
+    Local cLinhasOk := ""
+    Local cLinhasCaidas := ""
+    Local cDetFora := ""
+    Local cDetOk := ""
     Local oU
-    Local oS
     Local i
-    Local j
 
+    // Unidades fora do ar sobem para o topo da tabela.
     For i := 1 To Len(aUnidades)
-        If aUnidades[i]["UP"]
+        oU := aUnidades[i]
+        If oU["UP"]
             nUp++
+            cLinhasOk += MonLinhaUnidade(oU)
+        Else
+            cCaidas += IIF(cCaidas == "", "", ", ") + oU["UNIDADE"]
+            cLinhasCaidas += MonLinhaUnidade(oU)
         EndIf
-    Next
-
-    cHtml += "<header class='topbar'><h1>Monitor Protheus - Ortobom</h1>" + ;
-        "<nav><a href='/config'>Configurar unidades</a><a href='/analise'>Analise historica</a></nav></header>"
-    cHtml += "<main>"
-    cHtml += "<p class='meta'>Atualizado em " + oDash["ATUALIZADOEM"] + " -- recarrega a cada " + ;
-        AllTrim(Str(nIntervalo)) + "s -- " + AllTrim(Str(nUp)) + "/" + AllTrim(Str(Len(aUnidades))) + " unidade(s) UP</p>"
-
-    cHtml += "<div class='card'><h2>Unidades</h2>"
-    cHtml += "<table><tr><th>Unidade</th><th>Host:Porta</th><th>Status</th>" + ;
-        "<th>Latencia(ms)</th><th>Sessoes ativas</th><th>Conexoes ativas</th></tr>"
-    For i := 1 To Len(aUnidades)
-        oU := aUnidades[i]
-        cHtml += "<tr>"
-        cHtml += "<td><b>" + oU["UNIDADE"] + "</b></td>"
-        cHtml += "<td><a href='" + MonUrlPaginaBroker(oU) + "' target='_blank'>" + oU["HOST"] + ":" + AllTrim(Str(oU["PORT"])) + "</a></td>"
-        cHtml += "<td>" + MonBadge(IIF(oU["UP"], "UP", "DOWN")) + "</td>"
-        cHtml += "<td>" + AllTrim(Str(Round(oU["LATENCIAMS"], 0))) + "</td>"
-        cHtml += "<td>" + AllTrim(Str(oU["SESSOESATIVAS"])) + "</td>"
-        cHtml += "<td>" + AllTrim(Str(oU["CONEXOESATIVAS"])) + "</td>"
-        cHtml += "</tr>"
-    Next
-    cHtml += "</table></div>"
-
-    For i := 1 To Len(aUnidades)
-        oU := aUnidades[i]
         If Len(oU["SERVERS"]) > 0
-            cHtml += "<div class='card'><h2>" + oU["UNIDADE"] + " - servers do broker</h2>"
-            cHtml += "<table><tr><th>Host:Porta</th><th>Status</th><th>Usuarios</th>" + ;
-                "<th>Memoria(Kb)</th><th>Cpu(%)</th></tr>"
-            For j := 1 To Len(oU["SERVERS"])
-                oS := oU["SERVERS"][j]
-                cHtml += "<tr>"
-                cHtml += "<td><a href='" + MonUrlPaginaServer(oU, oS) + "' target='_blank'>" + oS["HOSTPORTA"] + "</a></td>"
-                cHtml += "<td>" + MonBadge(oS["STATUS"]) + "</td>"
-                cHtml += "<td>" + AllTrim(Str(oS["USUARIOS"])) + "</td>"
-                cHtml += "<td>" + AllTrim(Str(oS["MEMORIAKB"])) + "</td>"
-                cHtml += "<td>" + AllTrim(Str(oS["CPU"])) + "</td>"
-                cHtml += "</tr>"
-            Next
-            cHtml += "</table></div>"
+            If MonServersFora(oU["SERVERS"]) > 0
+                cDetFora += MonDetalheServers(oU)
+            Else
+                cDetOk += MonDetalheServers(oU)
+            EndIf
         EndIf
     Next
+
+    cHtml += MonTopo("Monitor Protheus", "/")
+    cHtml += "<main>"
+    If cCaidas != ""
+        cHtml += "<p class='estado alarme' role='alert'>" + cCaidas + " fora do ar" + ;
+            "<small>" + AllTrim(Str(nUp)) + " de " + AllTrim(Str(Len(aUnidades))) + " unidades no ar." + cAtual + "</small></p>"
+    Else
+        cHtml += "<p class='estado'>" + AllTrim(Str(nUp)) + " de " + AllTrim(Str(Len(aUnidades))) + " unidades no ar" + ;
+            "<small>" + LTrim(cAtual) + "</small></p>"
+    EndIf
+
+    cHtml += "<section class='card'><h2>Unidades</h2>"
+    cHtml += "<table><tr><th>Unidade</th><th>Status</th><th class='col-opc'>Broker</th>" + ;
+        "<th class='num'>Lat&ecirc;ncia (ms)</th><th class='num'>Sess&otilde;es</th><th class='num col-opc'>Conex&otilde;es</th><th>Usu&aacute;rios por server</th></tr>"
+    cHtml += cLinhasCaidas + cLinhasOk
+    cHtml += "</table></section>"
+
+    If cDetFora + cDetOk != ""
+        cHtml += "<section class='card'><h2>Servers do broker</h2>" + cDetFora + cDetOk + "</section>"
+    EndIf
 
     If ValType(aDbaccess) == "A" .And. Len(aDbaccess) > 0
-        cHtml += "<div class='card'><h2>dbaccess</h2><table><tr><th>Unidade</th><th>Host:Porta</th>" + ;
-            "<th>Status</th><th>Latencia(ms)</th></tr>"
+        cHtml += "<section class='card'><h2>dbaccess</h2><table><tr><th>Unidade</th><th>Host:Porta</th>" + ;
+            "<th>Status</th><th class='num'>Lat&ecirc;ncia (ms)</th></tr>"
         For i := 1 To Len(aDbaccess)
             oU := aDbaccess[i]
             cHtml += MonLinhaChecagem(oU["UNIDADE"], oU["HOST"], oU["PORT"], oU["UP"], oU["LATENCIAMS"])
         Next
-        cHtml += "</table></div>"
+        cHtml += "</table></section>"
     EndIf
 
     If ValType(oLicense) $ "JO"
-        cHtml += "<div class='card'><h2>License Server</h2><table><tr><th>Host:Porta</th><th>Status</th>" + ;
-            "<th>Latencia(ms)</th></tr>"
+        cHtml += "<section class='card'><h2>License Server</h2><table><tr><th>Nome</th><th>Host:Porta</th><th>Status</th>" + ;
+            "<th class='num'>Lat&ecirc;ncia (ms)</th></tr>"
         cHtml += MonLinhaChecagem("License Server", oLicense["HOST"], oLicense["PORT"], oLicense["UP"], oLicense["LATENCIAMS"])
-        cHtml += "</table></div>"
+        cHtml += "</table></section>"
     EndIf
 
     cHtml += "</main></body></html>"
@@ -229,13 +317,13 @@ User Function MonRotaDashboard(oParams, cPathDashboard)
 
     If cJson == ""
         Return {"__RAW_HTTP__", "text/html", ;
-            "<!doctype html><html><body>Dashboard ainda sem dados -- aguarde o primeiro ciclo de checagem.</body></html>", 200}
+            MonPaginaEspera("Sem dados ainda", "O MonitorService grava o resultado ao fim de cada ciclo: aguarde, esta p&aacute;gina recarrega a cada 10 s."), 200}
     EndIf
 
     oDash := JsonObject():New()
     If ValType(oDash:FromJson(cJson)) == "C"
         Return {"__RAW_HTTP__", "text/html", ;
-            "<!doctype html><html><body>dashboard.json corrompido.</body></html>", 200}
+            MonPaginaEspera("O arquivo dashboard.json est&aacute; corrompido", "Ele &eacute; regravado no pr&oacute;ximo ciclo. Se a mensagem continuar, veja o monitor.log e o espa&ccedil;o em disco."), 200}
     EndIf
 Return {"__RAW_HTTP__", "text/html", MonGerarDashboardHtml(oDash), 200}
 
