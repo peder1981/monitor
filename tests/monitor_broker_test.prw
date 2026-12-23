@@ -17,49 +17,49 @@ User Function MonitorBrokerTest()
     ConOut("testeModo4_lixo=" + IIF(MonModoBroker("<html>pagina qualquer</html>") == "", "SIM", "NAO"))
 
     // --- MonSoNumero ---
-    ConOut("testeNum1_simples=" + Str(MonSoNumero("59 sessões")))
-    ConOut("testeNum2_milhar=" + Str(MonSoNumero("4.087.092")))
-    ConOut("testeNum3_percentual=" + Str(MonSoNumero("37%")))
-    ConOut("testeNum4_interrogacao=" + Str(MonSoNumero("?")))
-    ConOut("testeNum5_vazio=" + Str(MonSoNumero("")))
-    ConOut("testeNum6_espacos=" + Str(MonSoNumero("    25")))
+    ConOut("testeNum1_simples=" + cValToChar(MonSoNumero("59 sessões")))
+    ConOut("testeNum2_milhar=" + cValToChar(MonSoNumero("4.087.092")))
+    ConOut("testeNum3_percentual=" + cValToChar(MonSoNumero("37%")))
+    ConOut("testeNum4_interrogacao=" + cValToChar(MonSoNumero("?")))
+    ConOut("testeNum5_vazio=" + cValToChar(MonSoNumero("")))
+    ConOut("testeNum6_espacos=" + cValToChar(MonSoNumero("    25")))
 
     // --- MonParseBrokerHtml (fixture 1: broker HTTP saudavel, 5 servers) ---
     oParsed := MonParseBrokerHtml(cHtmlHttp)
     ConOut("teste1_valido=" + IIF(oParsed["VALIDO"], "SIM", "NAO"))
-    ConOut("teste2_sessoes=" + Str(oParsed["SESSOESATIVAS"]))
-    ConOut("teste3_conexoes=" + Str(oParsed["CONEXOESATIVAS"]))
+    ConOut("teste2_sessoes=" + cValToChar(oParsed["SESSOESATIVAS"]))
+    ConOut("teste3_conexoes=" + cValToChar(oParsed["CONEXOESATIVAS"]))
     ConOut("teste4_versao_tem_numero=" + IIF("24.3.1.9" $ oParsed["VERSAO"], "SIM", "NAO"))
-    ConOut("teste5_qtd_servers=" + Str(Len(oParsed["SERVERS"])))
+    ConOut("teste5_qtd_servers=" + cValToChar(Len(oParsed["SERVERS"])))
 
     oServ := oParsed["SERVERS"][1]
     ConOut("teste6_server1_hostporta=" + oServ["HOSTPORTA"])
-    ConOut("teste7_server1_sessoes=" + Str(oServ["SESSOES"]))
-    ConOut("teste8_server1_conexoes=" + Str(oServ["CONEXOES"]))
-    ConOut("teste9_server1_usuarios=" + Str(oServ["USUARIOS"]))
-    ConOut("teste10_server1_threads=" + Str(oServ["THREADS"]))
-    ConOut("teste11_server1_memoria=" + Str(oServ["MEMORIAKB"]))
-    ConOut("teste12_server1_cpu=" + Str(oServ["CPU"]))
-    ConOut("teste13_server1_pid=" + Str(oServ["PID"]))
+    ConOut("teste7_server1_sessoes=" + cValToChar(oServ["SESSOES"]))
+    ConOut("teste8_server1_conexoes=" + cValToChar(oServ["CONEXOES"]))
+    ConOut("teste9_server1_usuarios=" + cValToChar(oServ["USUARIOS"]))
+    ConOut("teste10_server1_threads=" + cValToChar(oServ["THREADS"]))
+    ConOut("teste11_server1_memoria=" + cValToChar(oServ["MEMORIAKB"]))
+    ConOut("teste12_server1_cpu=" + cValToChar(oServ["CPU"]))
+    ConOut("teste13_server1_pid=" + cValToChar(oServ["PID"]))
     ConOut("teste14_server1_status=" + oServ["STATUS"])
     ConOut("teste15_server1_sem_quarentena=" + IIF(oServ["INICIOQUARENTENA"] == "", "SIM", "NAO"))
 
     // --- MonParseBrokerHtml (fixture 2: broker SmartClient, 14 servers, 9 em quarentena) ---
     oParsed := MonParseBrokerHtml(cHtmlSC)
     ConOut("teste16_valido=" + IIF(oParsed["VALIDO"], "SIM", "NAO"))
-    ConOut("teste17_conexoes=" + Str(oParsed["CONEXOESATIVAS"]))
-    ConOut("teste18_qtd_servers=" + Str(Len(oParsed["SERVERS"])))
+    ConOut("teste17_conexoes=" + cValToChar(oParsed["CONEXOESATIVAS"]))
+    ConOut("teste18_qtd_servers=" + cValToChar(Len(oParsed["SERVERS"])))
 
     oServ := oParsed["SERVERS"][1] // server 1: OK
     ConOut("teste19_server1_status=" + oServ["STATUS"])
-    ConOut("teste20_server1_conexoes=" + Str(oServ["CONEXOES"]))
+    ConOut("teste20_server1_conexoes=" + cValToChar(oServ["CONEXOES"]))
 
     oServ := oParsed["SERVERS"][5] // server 5: em quarentena desde 12:34:30
     ConOut("teste21_server5_hostporta=" + oServ["HOSTPORTA"])
     ConOut("teste22_server5_status=" + oServ["STATUS"])
     ConOut("teste23_server5_inicio_quarentena=" + oServ["INICIOQUARENTENA"])
-    ConOut("teste24_server5_usuarios_zerado=" + Str(oServ["USUARIOS"]))
-    ConOut("teste25_server5_memoria_zerada=" + Str(oServ["MEMORIAKB"]))
+    ConOut("teste24_server5_usuarios_zerado=" + cValToChar(oServ["USUARIOS"]))
+    ConOut("teste25_server5_memoria_zerada=" + cValToChar(oServ["MEMORIAKB"]))
 
     oServ := oParsed["SERVERS"][8] // server 8: volta a ser OK no meio da lista de quarentenas
     ConOut("teste26_server8_status=" + oServ["STATUS"])
@@ -76,7 +76,7 @@ User Function MonitorBrokerTest()
             nQuarentena++
         EndIf
     Next
-    ConOut("teste29_total_em_quarentena=" + Str(nQuarentena))
+    ConOut("teste29_total_em_quarentena=" + cValToChar(nQuarentena))
 
     // --- MonCheckBroker ---
     // porta 19191: servidor HTTP de teste ja usado pelo resto da suite
@@ -86,7 +86,7 @@ User Function MonitorBrokerTest()
 
     oCheck := MonCheckBroker("TESTEBROKER", "127.0.0.1", 19191, 2000)
     ConOut("testeCheck1_host=" + oCheck["HOST"])
-    ConOut("testeCheck2_port=" + Str(oCheck["PORT"]))
+    ConOut("testeCheck2_port=" + cValToChar(oCheck["PORT"]))
     ConOut("testeCheck3_up_falso_no_broker=" + IIF(oCheck["UP"], "NAO", "SIM"))
     ConOut("testeCheck4_latencia_nao_negativa=" + IIF(oCheck["LATENCIAMS"] >= 0, "SIM", "NAO"))
     ConOut("testeCheck4b_endpoint_default_no_resultado=" + oCheck["ENDPOINT"])
@@ -97,8 +97,8 @@ User Function MonitorBrokerTest()
     // porta 19194: ninguem escuta -- down de verdade
     oCheck := MonCheckBroker("TESTEBROKER", "127.0.0.1", 19194, 500)
     ConOut("testeCheck5_down_sem_listener=" + IIF(oCheck["UP"], "NAO", "SIM"))
-    ConOut("testeCheck6_sessoes_zeradas=" + Str(oCheck["SESSOESATIVAS"]))
-    ConOut("testeCheck7_servers_vazio=" + Str(Len(oCheck["SERVERS"])))
+    ConOut("testeCheck6_sessoes_zeradas=" + cValToChar(oCheck["SESSOESATIVAS"]))
+    ConOut("testeCheck7_servers_vazio=" + cValToChar(Len(oCheck["SERVERS"])))
 
     // host vazio nao pode estourar excecao -- so fica down
     oCheck := MonCheckBroker("TESTEBROKER", "", 8090, 500)
@@ -232,7 +232,7 @@ User Function MonitorBrokerTest()
     Local oServSintetico := MonExtrairLinhaServer(cLinhaSintetica, "HTTP")
 
     ConOut("testeRobustez1_hostporta=" + oServSintetico["HOSTPORTA"])
-    ConOut("testeRobustez2_conexoes=" + Str(oServSintetico["CONEXOES"]))
+    ConOut("testeRobustez2_conexoes=" + cValToChar(oServSintetico["CONEXOES"]))
     ConOut("testeRobustez3_nao_finge_ok_com_atributo=" + IIF(oServSintetico["STATUS"] == "OK", "NAO", "SIM"))
 
     // achado pos-deploy real: o broker devolve JSON (nao HTML) quando o
@@ -246,15 +246,15 @@ User Function MonitorBrokerTest()
 
     oParsedJson := MonParseBrokerJson(cJsonReal)
     ConOut("testeJson1_valido=" + IIF(oParsedJson["VALIDO"], "SIM", "NAO"))
-    ConOut("testeJson2_sessoes=" + Str(oParsedJson["SESSOESATIVAS"]))
-    ConOut("testeJson3_conexoes=" + Str(oParsedJson["CONEXOESATIVAS"]))
+    ConOut("testeJson2_sessoes=" + cValToChar(oParsedJson["SESSOESATIVAS"]))
+    ConOut("testeJson3_conexoes=" + cValToChar(oParsedJson["CONEXOESATIVAS"]))
     ConOut("testeJson4_versao=" + oParsedJson["VERSAO"])
-    ConOut("testeJson5_qtd_servers=" + Str(Len(oParsedJson["SERVERS"])))
+    ConOut("testeJson5_qtd_servers=" + cValToChar(Len(oParsedJson["SERVERS"])))
 
     Local oServJson := oParsedJson["SERVERS"][1]
     ConOut("testeJson6_server1_hostporta=" + oServJson["HOSTPORTA"])
-    ConOut("testeJson7_server1_usuarios=" + Str(oServJson["USUARIOS"]))
-    ConOut("testeJson8_server1_memoria=" + Str(oServJson["MEMORIAKB"]))
+    ConOut("testeJson7_server1_usuarios=" + cValToChar(oServJson["USUARIOS"]))
+    ConOut("testeJson8_server1_memoria=" + cValToChar(oServJson["MEMORIAKB"]))
     ConOut("testeJson9_server1_status=" + oServJson["STATUS"])
 
     // JSON invalido/vazio nao pode estourar excecao

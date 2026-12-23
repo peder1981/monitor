@@ -5,19 +5,19 @@
 
 User Function MonitorConfigUiTest()
     // --- MonTokensLinha ---
-    ConOut("teste1_tokens_simples=" + Str(Len(MonTokensLinha("ORTOSP 10.0.100.62 8090"))))
-    ConOut("teste2_tokens_espacos_multiplos=" + Str(Len(MonTokensLinha("ORTOSP    10.0.100.62   8090"))))
-    ConOut("teste3_tokens_vazio=" + Str(Len(MonTokensLinha(""))))
+    ConOut("teste1_tokens_simples=" + cValToChar(Len(MonTokensLinha("ORTOSP 10.0.100.62 8090"))))
+    ConOut("teste2_tokens_espacos_multiplos=" + cValToChar(Len(MonTokensLinha("ORTOSP    10.0.100.62   8090"))))
+    ConOut("teste3_tokens_vazio=" + cValToChar(Len(MonTokensLinha(""))))
 
     // --- MonTextoParaUnidades ---
     Local cTexto := "ORTOSP 10.0.100.62 8090" + Chr(10) + "ORTORJ 10.0.100.53 8090" + Chr(10)
     Local oParsed := MonTextoParaUnidades(cTexto)
 
     ConOut("teste4_parse_ok=" + IIF(oParsed["OK"], "SIM", "NAO"))
-    ConOut("teste5_parse_qtd=" + Str(Len(oParsed["UNIDADES"])))
+    ConOut("teste5_parse_qtd=" + cValToChar(Len(oParsed["UNIDADES"])))
     ConOut("teste6_parse_u1_nome=" + oParsed["UNIDADES"][1]["nome"])
     ConOut("teste7_parse_u1_host=" + oParsed["UNIDADES"][1]["host"])
-    ConOut("teste8_parse_u1_porta=" + Str(oParsed["UNIDADES"][1]["porta"]))
+    ConOut("teste8_parse_u1_porta=" + cValToChar(oParsed["UNIDADES"][1]["porta"]))
 
     // linhas em branco no meio/fim sao ignoradas, nao viram erro
     Local cTextoComBranco := "ORTOSP 10.0.100.62 8090" + Chr(10) + Chr(10) + "  " + Chr(10) + "ORTORJ 10.0.100.53 8090"
@@ -69,19 +69,19 @@ User Function MonitorConfigUiTest()
     ConOut("teste16_salvou=" + IIF(MonSalvarUnidadesConfig(cConfigPath, aUnidadesOrig), "SIM", "NAO"))
 
     Local oConfigRecarregado := MonLoadConfig(cConfigPath)
-    ConOut("teste17_unidades_atualizadas=" + Str(Len(MonGetUnidades(oConfigRecarregado))))
+    ConOut("teste17_unidades_atualizadas=" + cValToChar(Len(MonGetUnidades(oConfigRecarregado))))
     ConOut("teste18_unidade1_nome=" + MonGetUnidades(oConfigRecarregado)[1]["nome"])
 
     // as outras chaves do config.json precisam sobreviver intactas --
     // MonSalvarUnidadesConfig so deve mexer em "unidades".
-    ConOut("teste19_intervalo_preservado=" + Str(oConfigRecarregado["intervaloSegundos"]))
-    ConOut("teste20_timeout_preservado=" + Str(oConfigRecarregado["timeoutMs"]))
-    ConOut("teste21_dashboardporta_preservada=" + Str(oConfigRecarregado["dashboardPorta"]))
+    ConOut("teste19_intervalo_preservado=" + cValToChar(oConfigRecarregado["intervaloSegundos"]))
+    ConOut("teste20_timeout_preservado=" + cValToChar(oConfigRecarregado["timeoutMs"]))
+    ConOut("teste21_dashboardporta_preservada=" + cValToChar(oConfigRecarregado["dashboardPorta"]))
     ConOut("teste22_senha_preservada=" + oConfigRecarregado["dashboardSenha"])
     ConOut("teste23_token_preservado=" + oConfigRecarregado["telegramBotToken"])
     ConOut("teste24_chatid_preservado=" + oConfigRecarregado["telegramChatId"])
-    ConOut("teste25_portadbaccess_preservada=" + Str(oConfigRecarregado["portaDbaccess"]))
-    ConOut("teste26_licenseserver_preservado=" + oConfigRecarregado["licenseServer"]["host"] + ":" + Str(oConfigRecarregado["licenseServer"]["port"]))
+    ConOut("teste25_portadbaccess_preservada=" + cValToChar(oConfigRecarregado["portaDbaccess"]))
+    ConOut("teste26_licenseserver_preservado=" + oConfigRecarregado["licenseServer"]["host"] + ":" + cValToChar(oConfigRecarregado["licenseServer"]["port"]))
 
     FErase(cConfigPath)
 
