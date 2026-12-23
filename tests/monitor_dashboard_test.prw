@@ -46,7 +46,7 @@ User Function MonitorDashboardTest()
     Local oDash := JsonObject():New()
     oDash:FromJson(MemoRead(cPath))
     ConOut("teste2_tem_atualizadoem=" + IIF(oDash["ATUALIZADOEM"] != "", "SIM", "NAO"))
-    ConOut("teste3_qtd_unidades=" + Str(Len(oDash["UNIDADES"])))
+    ConOut("teste3_qtd_unidades=" + cValToChar(Len(oDash["UNIDADES"])))
     ConOut("teste4_unidade1_nome=" + oDash["UNIDADES"][1]["UNIDADE"])
 
     // --- MonGerarDashboardHtml ---

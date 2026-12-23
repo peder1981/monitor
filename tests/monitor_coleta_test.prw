@@ -51,7 +51,7 @@ User Function MonitorColetaTest()
             lTodosValidos := .F.
         EndIf
     Next
-    ConOut("testeCal9_qtd_arquivos=" + Str(Len(aArquivos)))
+    ConOut("testeCal9_qtd_arquivos=" + cValToChar(Len(aArquivos)))
     ConOut("testeCal10_todos_arquivos_com_data_valida=" + IIF(lTodosValidos, "SIM", "NAO"))
     ConOut("testeCal11_ultimo_arquivo_eh_hoje=" + IIF(aArquivos[Len(aArquivos)] == MonColetaArquivoHoje(), "SIM", "NAO"))
 
@@ -96,16 +96,16 @@ User Function MonitorColetaTest()
     MemoWrite(cArqAnalise, cConteudoAnalise)
 
     aLinhas := MonColetaLer({cArqAnalise})
-    ConOut("teste8_linhas_lidas=" + Str(Len(aLinhas)))  // 3 (desabilitado filtrado)
+    ConOut("teste8_linhas_lidas=" + cValToChar(Len(aLinhas)))  // 3 (desabilitado filtrado)
     ConOut("teste9_faixa_0800=" + MonFaixaHorario(9))
     ConOut("teste10_faixa_1218=" + MonFaixaHorario(17))
     ConOut("teste11_faixa_1824=" + MonFaixaHorario(20))
 
     Local aPicos := MonAnalisePicos(aLinhas)
-    ConOut("teste12_qtd_faixas=" + Str(Len(aPicos)))  // 3 faixas distintas (08-12, 12-18 nao, 18-24)
+    ConOut("teste12_qtd_faixas=" + cValToChar(Len(aPicos)))  // 3 faixas distintas (08-12, 12-18 nao, 18-24)
 
     Local aMem := MonAnaliseMemoria(aLinhas)
-    ConOut("teste13_qtd_unidades_mem=" + Str(Len(aMem)))
+    ConOut("teste13_qtd_unidades_mem=" + cValToChar(Len(aMem)))
     If Len(aMem) > 0
         // 3 pontos: (10,200),(20,300),(5,100) -- correlacao perfeita: m=10, b=100
         ConOut("teste14_base_mb=" + AllTrim(Str(Round(aMem[1]["BASE_MB"], 1))))

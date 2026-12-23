@@ -18,12 +18,12 @@ User Function MonitorLibTest()
     ConOut("teste8_status_outra_unidade=" + MonGetStatusAnterior(oState, "TCPRJ"))
 
     MonSetStatus(oState, "TCPSP", "UP", 842)
-    ConOut("testeLatencia1_valor=" + Str(MonGetLatenciaAnterior(oState, "TCPSP")))
+    ConOut("testeLatencia1_valor=" + cValToChar(MonGetLatenciaAnterior(oState, "TCPSP")))
 
     MonSaveState(cStatePath, oState)
     oState := MonLoadState(cStatePath)
-    ConOut("testeLatencia2_valor_apos_reload=" + Str(MonGetLatenciaAnterior(oState, "TCPSP")))
-    ConOut("testeLatencia3_unidade_sem_latencia=" + Str(MonGetLatenciaAnterior(oState, "TCPRJ")))
+    ConOut("testeLatencia2_valor_apos_reload=" + cValToChar(MonGetLatenciaAnterior(oState, "TCPSP")))
+    ConOut("testeLatencia3_unidade_sem_latencia=" + cValToChar(MonGetLatenciaAnterior(oState, "TCPRJ")))
 
     FErase(cStatePath)
 
@@ -47,10 +47,10 @@ User Function MonitorLibTest()
                            '[{"nome":"TCPSP","host":"127.0.0.1","porta":8090},' + ;
                            '{"nome":"TCPRJ","host":"127.0.0.1","porta":8090}]}')
     oConfig := MonLoadConfig(cConfigPath)
-    ConOut("teste12_intervalo=" + Str(oConfig["intervaloSegundos"]))
+    ConOut("teste12_intervalo=" + cValToChar(oConfig["intervaloSegundos"]))
 
     aUnidades := MonGetUnidades(oConfig)
-    ConOut("teste13_qtd_unidades=" + Str(Len(aUnidades)))
+    ConOut("teste13_qtd_unidades=" + cValToChar(Len(aUnidades)))
     ConOut("teste14_unidade1_nome=" + aUnidades[1]["nome"])
     ConOut("teste14b_unidade1_host=" + aUnidades[1]["host"])
     ConOut("teste15_unidade2_nome=" + aUnidades[2]["nome"])
@@ -178,7 +178,7 @@ User Function MonitorLibTest()
     oRes10["LATENCIAMS"] := 0.5071559999999997
 
     MonProcessarResultado("TCPFRAC", "TCPFRAC", oRes10, oState10, cLog10, "TOKEN_FAKE", "0")
-    ConOut("teste45_latencia_arredondada=" + Str(MonGetLatenciaAnterior(oState10, "TCPFRAC")))
+    ConOut("teste45_latencia_arredondada=" + cValToChar(MonGetLatenciaAnterior(oState10, "TCPFRAC")))
 
     Local cLogTxt10 := MemoRead(cLog10)
     ConOut("teste46_log_latencia_inteira=" + IIF("latenciaMs=1" $ cLogTxt10, "SIM", "NAO"))
@@ -201,7 +201,7 @@ User Function MonitorLibTest()
     oRes9["LATENCIAMS"] := 100
 
     MonProcessarResultado("TCPFIX", "TCPFIX", oRes9, oState9, cLog9, "TOKEN_FAKE", "0")
-    ConOut("teste47_latencia_ciclo1=" + Str(MonGetLatenciaAnterior(oState9, "TCPFIX")))
+    ConOut("teste47_latencia_ciclo1=" + cValToChar(MonGetLatenciaAnterior(oState9, "TCPFIX")))
 
     oRes9["LATENCIAMS"] := 250
     MonProcessarResultado("TCPFIX", "TCPFIX", oRes9, oState9, cLog9, "TOKEN_FAKE", "0")
